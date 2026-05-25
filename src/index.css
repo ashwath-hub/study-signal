@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: "Epilogue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-ink-950 text-ink-100; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-900 border border-ink-700/50 rounded-xl;
+  }
+  .card-bright {
+    @apply bg-ink-800 border border-ink-700 rounded-xl;
+  }
+  .btn-primary {
+    @apply bg-signal-500 hover:bg-signal-600 active:scale-95 text-black font-body font-semibold
+           px-5 py-3 rounded-lg transition-all duration-150 text-sm tracking-wide;
+  }
+  .btn-ghost {
+    @apply border border-ink-700 hover:border-ink-500 hover:bg-ink-800 active:scale-95
+           text-ink-300 hover:text-ink-100 font-body font-medium
+           px-4 py-2.5 rounded-lg transition-all duration-150 text-sm;
+  }
+  .nav-btn {
+    @apply flex flex-col items-center gap-1 py-2.5 px-4 rounded-lg transition-all duration-150
+           text-ink-500 hover:text-ink-300 text-xs font-mono tracking-wider uppercase;
+  }
+  .nav-btn.active { @apply text-signal-400; }
+
+  .label {
+    @apply text-xs font-mono uppercase tracking-widest text-ink-400;
+  }
+
+  .big-number {
+    @apply font-display text-ink-50 leading-none tracking-wide;
+  }
+}
+
+/* Scanline texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.05) 2px,
+    rgba(0,0,0,0.05) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Timer ring */
+.ring-track { stroke: #1c1917; }
+.ring-fill {
+  stroke: #f97316;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1);
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #292524; border-radius: 99px; }
+
+/* Range input */
+input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { background: #292524; height: 3px; border-radius: 99px; }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #f97316; margin-top: -6.5px; cursor: pointer;
+}
